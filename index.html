@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - My Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body{
+            font-family: Arial;
+            background:#f3f3f3;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+        .box{
+            background:white;
+            padding:30px;
+            width:300px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+            border-radius:8px;
+        }
+        h2{text-align:center;}
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+        }
+        button{
+            width:100%;
+            padding:10px;
+            background:#ff9900;
+            border:none;
+            cursor:pointer;
+            font-weight:bold;
+        }
+        button:hover{background:#e68a00;}
+        .link{
+            text-align:center;
+            margin-top:10px;
+        }
+        a{text-decoration:none;} 
+
+        @media only screen and (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .product-list {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .product {
+        flex: 1 1 100%; /* 1 product per row on phone */
+        margin-bottom: 20px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+}
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Login</h2>
+    <input type="email" id="email" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+
+    <div class="link">
+        Don't have account? <a href="registration.html">Register</a>
+    </div>
+</div>
+
+<script>
+function login(){
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let savedEmail = localStorage.getItem("email");
+    let savedPassword = localStorage.getItem("password");
+
+    if(email === savedEmail && password === savedPassword){
+        localStorage.setItem("loggedIn","true");
+        alert("Login Successful!");
+        window.location.href="home.html";
+    }else{
+        alert("Invalid Email or Password!");
+    }
+}
+</script>
+
+</body>
+</html>

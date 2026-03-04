@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fashion Store</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#f3f3f3}
+
+.header{
+background:#131921;
+color:white;
+padding:14px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+color:orange
+}
+
+.nav a{
+color:white;
+margin:0 15px;
+text-decoration:none
+}
+
+.nav a:hover{color:orange}
+
+.hero{
+height:200px;
+background:linear-gradient(to right,#ff6a00,#ee0979);
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:26px;
+font-weight:bold
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:25px
+}
+
+.product{
+background:white;
+padding:15px;
+text-align:center;
+border-radius:10px;
+box-shadow:0 5px 12px rgba(0,0,0,0.15);
+transition:.3s
+}
+
+.product:hover{
+transform:translateY(-8px) scale(1.03)
+}
+
+.product img{
+width:160px;
+height:160px;
+transition:.3s
+}
+
+.product:hover img{
+transform:scale(1.1)
+}
+
+.price{
+font-weight:bold;
+color:#b12704
+}
+
+button{
+padding:8px 14px;
+margin:5px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+transition:.2s
+}
+
+button:active{
+transform:scale(.9)
+}
+
+.cart-btn{background:#ffd814}
+.wishlist-btn{background:#e0e0e0}
+
+.footer{
+background:#131921;
+color:white;
+text-align:center;
+padding:12px;
+margin-top:20px
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#131921;
+color:white;
+padding:12px 18px;
+border-radius:8px;
+opacity:0;
+transform:translateY(40px);
+transition:.4s;
+}
+
+.popup.show{
+opacity:1;
+transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<div class="logo">Amazon Fashion</div>
+
+<div class="nav">
+<a href="home.html">Home</a>
+<a href="Wishlist.html">Wishlist ❤️ (<span id="wish">0</span>)</a>
+<a href="Cart.html">Cart 🛒 (<span id="cart">0</span>)</a>
+</div>
+</div>
+
+<div class="hero">Trending Fashion Deals 👗👕</div>
+
+<div class="products">
+
+<div class="product">
+<img src="https://i.pinimg.com/1200x/bb/c9/cc/bbc9cc6cde6b84e4166b33a136cd6b03.jpg">
+<h3>Men T-Shirt</h3>
+<p class="price">₹799</p>
+<button class="cart-btn" onclick="addToCart(this)">Add to Cart</button>
+<button class="wishlist-btn" onclick="addToWishlist(this)">Wishlist</button>
+</div>
+
+<div class="product">
+<img src="https://i.pinimg.com/736x/39/fa/bd/39fabde536d0176b2f846c8576ede5db.jpg">
+<h3>Women Dress</h3>
+<p class="price">₹1499</p>
+<button class="cart-btn" onclick="addToCart(this)">Add to Cart</button>
+<button class="wishlist-btn" onclick="addToWishlist(this)">Wishlist</button>
+</div>
+
+<div class="product">
+<img src="https://i.pinimg.com/1200x/3d/b4/b6/3db4b6f6f0669224e78fa39e3d1e3955.jpg">
+<h3>Jeans</h3>
+<p class="price">₹1199</p>
+<button class="cart-btn" onclick="addToCart(this)">Add to Cart</button>
+<button class="wishlist-btn" onclick="addToWishlist(this)">Wishlist</button>
+</div>
+
+<div class="product">
+<img src="https://i.pinimg.com/736x/36/84/cd/3684cdb6c819f360486e0b1b489167a0.jpg">
+<h3>Jacket</h3>
+<p class="price">₹2499</p>
+<button class="cart-btn" onclick="addToCart(this)">Add to Cart</button>
+<button class="wishlist-btn" onclick="addToWishlist(this)">Wishlist</button>
+</div>
+
+<div class="product">
+<img src="https://i.pinimg.com/1200x/50/7c/11/507c11dd5cae613163d93dc9ceb82305.jpg">
+<h3>Sneakers</h3>
+<p class="price">₹2999</p>
+<button class="cart-btn" onclick="addToCart(this)">Add to Cart</button>
+<button class="wishlist-btn" onclick="addToWishlist(this)">Wishlist</button>
+</div>
+
+<div class="product">
+<img src="https://i.pinimg.com/1200x/15/f9/09/15f909419418cc035cebf4f68cf0c04b.jpg">
+<h3>Handbag</h3>
+<p class="price">₹1999</p>
+<button class="cart-btn" onclick="addToCart(this)">Add to Cart</button>
+<button class="wishlist-btn" onclick="addToWishlist(this)">Wishlist</button>
+</div>
+
+</div>
+
+<div class="footer">© 2026 Amazon Fashion</div>
+
+<div id="popup" class="popup"></div>
+
+<script>
+
+/* LOAD COUNTS */
+window.onload=function(){
+updateCartCount();
+updateWishlistCount();
+};
+
+/* ADD TO CART */
+function addToCart(btn){
+
+let product = btn.parentElement;
+let name = product.querySelector("h3").innerText;
+let price = product.querySelector(".price").innerText;
+let image = product.querySelector("img").src;
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+cart.push({name,price,image});
+localStorage.setItem("cart", JSON.stringify(cart));
+
+updateCartCount();
+showPopup("Added to Cart 🛒");
+}
+
+/* ADD TO WISHLIST */
+function addToWishlist(btn){
+
+let product = btn.parentElement;
+let name = product.querySelector("h3").innerText;
+let image = product.querySelector("img").src;
+
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+let exists = wishlist.some(item => item.name === name);
+if(exists){
+showPopup("Already in Wishlist ❤️");
+return;
+}
+
+wishlist.push({name,image});
+localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+updateWishlistCount();
+showPopup("Added to Wishlist ❤️");
+}
+
+/* UPDATE COUNTS */
+function updateCartCount(){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+document.getElementById("cart").innerText = cart.length;
+}
+
+function updateWishlistCount(){
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+document.getElementById("wish").innerText = wishlist.length;
+}
+
+/* POPUP */
+function showPopup(text){
+let popup = document.getElementById("popup");
+popup.innerText = text;
+popup.classList.add("show");
+
+setTimeout(()=>{
+popup.classList.remove("show");
+},2000);
+}
+
+</script>
+
+</body>
+</html>

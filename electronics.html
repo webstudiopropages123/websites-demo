@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronics Store</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#f3f3f3}
+
+.header{background:#131921;color:white;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:bold;color:orange}
+
+.nav a{color:white;margin:0 15px;text-decoration:none}
+.nav a:hover{color:orange}
+
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:25px}
+
+.product{background:white;padding:15px;text-align:center;border-radius:10px;box-shadow:0 5px 12px rgba(0,0,0,0.15);transition:.3s}
+.product:hover{transform:translateY(-8px) scale(1.03)}
+
+.product img{width:160px;height:160px;transition:.3s}
+.product:hover img{transform:scale(1.1)}
+
+.price{font-weight:bold;color:#b12704}
+
+button{padding:8px 14px;margin:5px;border:none;border-radius:5px;cursor:pointer;transition:.2s}
+.cart-btn{background:#ffd814}
+.wishlist-btn{background:#e0e0e0}
+
+button:active{transform:scale(.9)}
+
+.footer{background:#131921;color:white;text-align:center;padding:12px;margin-top:20px}
+
+.hero{height:200px;background:linear-gradient(to right,#232f3e,#131921);display:flex;align-items:center;justify-content:center;color:white;font-size:26px}
+
+/* POPUP */
+.popup{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#131921;
+color:white;
+padding:12px 18px;
+border-radius:8px;
+opacity:0;
+transform:translateY(40px);
+transition:.4s;
+}
+.popup.show{
+opacity:1;
+transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<div class="logo">Amazon Electronics</div>
+
+<div class="nav">
+<a href="home.html">Home</a>
+<a href="Wishlist.html">Wishlist ❤️ (<span id="wish">0</span>)</a>
+<a href="Cart.html">Cart 🛒 (<span id="cart">0</span>)</a>
+</div>
+</div>
+
+<div class="hero">Electronics Mega Deals ⚡</div>
+
+<div class="products">
+
+<!-- PRODUCT 1 -->
+<div class="product">
+<img src="https://i.pinimg.com/736x/2f/1e/de/2f1ededdd5c594cdf9d30f73f916a652.jpg">
+<h3>Smartphone</h3>
+<p class="price">₹18000</p>
+<button class="cart-btn" onclick="addToCart(this)">Add to Cart</button>
+<button class="wishlist-btn" onclick="addToWishlist(this)">Wishlist</button>
+</div>
+
+<!-- PRODUCT 2 -->
+<div class="product">
+<img src="https://i.pinimg.com/736x/1d/9e/34/1d9e347684c6be3f86b7058fecb6b47e.jpg">
+<h3>Gaming Laptop</h3>
+<p class="price">₹85000</p>
+<button class="cart-btn" onclick="addToCart(this)">Add to Cart</button>
+<button class="wishlist-btn" onclick="addToWishlist(this)">Wishlist</button>
+</div>
+
+<!-- PRODUCT 3 -->
+<div class="product">
+<img src="https://i.pinimg.com/736x/cf/d9/5e/cfd95e7963ebaf57698664e0a499cefe.jpg">
+<h3>Bluetooth Speaker</h3>
+<p class="price">₹3500</p>
+<button class="cart-btn" onclick="addToCart(this)">Add to Cart</button>
+<button class="wishlist-btn" onclick="addToWishlist(this)">Wishlist</button>
+</div>
+
+<!-- PRODUCT 4 -->
+<div class="product">
+<img src="https://i.pinimg.com/1200x/71/1b/00/711b00dc657c11b15eb894f07eae276f.jpg">
+<h3>Wireless Earbuds</h3>
+<p class="price">₹2500</p>
+<button class="cart-btn" onclick="addToCart(this)">Add to Cart</button>
+<button class="wishlist-btn" onclick="addToWishlist(this)">Wishlist</button>
+</div>
+
+<!-- PRODUCT 5 -->
+<div class="product">
+<img src="https://i.pinimg.com/1200x/7f/89/8c/7f898c8c51454e69eee5ee3d826f7f40.jpg">
+<h3>Smart TV</h3>
+<p class="price">₹42000</p>
+<button class="cart-btn" onclick="addToCart(this)">Add to Cart</button>
+<button class="wishlist-btn" onclick="addToWishlist(this)">Wishlist</button>
+</div>
+
+<!-- PRODUCT 6 -->
+<div class="product">
+<img src="https://i.pinimg.com/736x/20/69/0d/20690dd093157ed7a3786add6903ade5.jpg">
+<h3>Power Bank</h3>
+<p class="price">₹1500</p>
+<button class="cart-btn" onclick="addToCart(this)">Add to Cart</button>
+<button class="wishlist-btn" onclick="addToWishlist(this)">Wishlist</button>
+</div>
+
+</div>
+
+<div class="footer">© 2026 Electronics Store</div>
+
+<div id="popup" class="popup"></div>
+
+<script>
+
+/* LOAD COUNTS */
+window.onload=function(){
+updateCartCount();
+updateWishlistCount();
+};
+
+/* ADD TO CART */
+function addToCart(btn){
+
+let product = btn.parentElement;
+let name = product.querySelector("h3").innerText;
+let price = product.querySelector(".price").innerText;
+let image = product.querySelector("img").src;
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+cart.push({name,price,image});
+localStorage.setItem("cart", JSON.stringify(cart));
+
+updateCartCount();
+showPopup("Added to Cart 🛒");
+}
+
+/* ADD TO WISHLIST */
+function addToWishlist(btn){
+
+let product = btn.parentElement;
+let name = product.querySelector("h3").innerText;
+let image = product.querySelector("img").src;
+
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+let exists = wishlist.some(item => item.name === name);
+if(exists){
+showPopup("Already in Wishlist ❤️");
+return;
+}
+
+wishlist.push({name,image});
+localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+updateWishlistCount();
+showPopup("Added to Wishlist ❤️");
+}
+
+/* COUNTS */
+function updateCartCount(){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+document.getElementById("cart").innerText = cart.length;
+}
+
+function updateWishlistCount(){
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+document.getElementById("wish").innerText = wishlist.length;
+}
+
+/* POPUP */
+function showPopup(text){
+let popup = document.getElementById("popup");
+popup.innerText = text;
+popup.classList.add("show");
+
+setTimeout(()=>{
+popup.classList.remove("show");
+},2000);
+}
+
+</script>
+
+</body>
+</html>

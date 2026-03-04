@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - My Shop</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#f3f3f3;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+        .box{
+            background:white;
+            padding:30px;
+            width:300px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+            border-radius:8px;
+        }
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+        }
+        button{
+            width:100%;
+            padding:10px;
+            background:#ff9900;
+            border:none;
+            cursor:pointer;
+            font-weight:bold;
+        }
+        button:hover{background:#e68a00;}
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Register</h2>
+    <input type="email" id="email" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Create Password">
+    <button onclick="register()">Register</button>
+</div>
+
+<script>
+function register(){
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    if(email === "" || password === ""){
+        alert("Please fill all fields!");
+        return;
+    }
+
+    localStorage.setItem("email", email);
+    localStorage.setItem("password", password);
+
+    alert("Registration Successful!");
+    window.location.href="index.html";
+}
+</script>
+
+</body>
+</html>

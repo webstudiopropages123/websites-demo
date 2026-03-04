@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Cart</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f3f3f3;
+}
+
+/* HEADER */
+.header{
+    background:#131921;
+    color:white;
+    padding:12px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:bold;
+    color:orange;
+}
+
+.nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.nav a:hover{
+    color:orange;
+}
+
+/* CART SECTION */
+.cart-container{
+    padding:20px;
+}
+
+.item{
+    background:white;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:10px;
+    box-shadow:0 5px 12px rgba(0,0,0,0.1);
+}
+
+.item img{
+    width:120px;
+    height:120px;
+    border-radius:10px;
+}
+
+.item h3{
+    margin:0;
+}
+
+.remove{
+    background:red;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.remove:active{
+    transform:scale(0.9);
+}
+
+/* BILL SECTION */
+.bill{
+    background:white;
+    padding:20px;
+    margin:20px;
+    border-radius:10px;
+    box-shadow:0 5px 12px rgba(0,0,0,0.1);
+}
+
+.bill h2{
+    margin-top:0;
+}
+
+.payment-btn{
+    background:#ffd814;
+    padding:10px 15px;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.payment-btn:active{
+    transform:scale(0.95);
+}
+
+/* POPUP */
+.popup{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#131921;
+    color:white;
+    padding:12px 18px;
+    border-radius:8px;
+    opacity:0;
+    transform:translateY(40px);
+    transition:0.4s;
+}
+
+.popup.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.empty{
+    text-align:center;
+    font-size:20px;
+    padding:40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">Amazon</div>
+    <div class="nav">
+        <a href="home.html">Home</a>
+        <a href="Wishlist.html">Wishlist ❤️</a>
+    </div>
+</div>
+
+<h2 style="text-align:center;">My Cart 🛒</h2>
+
+<div class="cart-container" id="cartContainer"></div>
+
+<div class="bill" id="billSection">
+    <h2>Total: ₹<span id="total">0</span></h2>
+    <p>Select Payment Method:</p>
+    <select id="paymentMethod">
+        <option>UPI</option>
+        <option>Credit Card</option>
+        <option>Debit Card</option>
+        <option>Cash on Delivery</option>
+    </select>
+    <br>
+    <button class="payment-btn" onclick="makePayment()">Proceed to Pay</button>
+</div>
+
+<div id="popup" class="popup"></div>
+
+<script>
+
+/* LOAD CART */
+window.onload = loadCart;
+
+function loadCart(){
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let container = document.getElementById("cartContainer");
+    let total = 0;
+
+    container.innerHTML = "";
+
+    if(cart.length === 0){
+        container.innerHTML = "<div class='empty'>Your Cart is Empty 🛒</div>";
+        document.getElementById("billSection").style.display="none";
+        return;
+    }
+
+    cart.forEach((item,index)=>{
+
+        let price = parseInt(item.price.replace("₹",""));
+        total += price;
+
+        container.innerHTML += `
+            <div class="item">
+                <img src="${item.image}">
+                <div>
+                    <h3>${item.name}</h3>
+                    <p>${item.price}</p>
+                </div>
+                <button class="remove" onclick="removeItem(${index})">Remove</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+/* REMOVE ITEM */
+function removeItem(index){
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.splice(index,1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    loadCart();
+}
+
+/* PAYMENT */
+function makePayment(){
+
+    let method = document.getElementById("paymentMethod").value;
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if(cart.length === 0){
+        showPopup("Cart is Empty ❌");
+        return;
+    }
+
+    showPopup("Payment Successful via " + method + " ✅");
+
+    localStorage.removeItem("cart");
+
+    setTimeout(()=>{
+        loadCart();
+    },2000);
+}
+
+/* POPUP */
+function showPopup(text){
+
+    let popup = document.getElementById("popup");
+    popup.innerText = text;
+    popup.classList.add("show");
+
+    setTimeout(()=>{
+        popup.classList.remove("show");
+    },2000);
+}
+
+</script>
+
+</body>
+</html>
