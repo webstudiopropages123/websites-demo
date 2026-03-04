@@ -2,6 +2,7 @@
 <html>
 <head>
     <title>Register - My Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
         body{
             font-family: Arial;
@@ -32,6 +33,34 @@
             font-weight:bold;
         }
         button:hover{background:#e68a00;}
+
+        /* --- Mobile View --- */
+@media only screen and (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .product-list {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .product {
+        flex: 1 1 100%; /* 1 product per row on mobile */
+        margin-bottom: 20px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+}
     </style>
 </head>
 <body>
